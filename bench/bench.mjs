@@ -85,7 +85,7 @@ async function benchAsync(name, fn, { n = Math.min(iterations, 30) } = {}) {
 
 function record(name, raw, n) {
   const sorted = Float64Array.from(raw).sort();
-  const clip = Math.max(1, Math.floor(sorted.length * 0.01));
+  const clip = Math.floor(sorted.length * 0.01); // never more than 1% per tail: small sets stay whole
   const s = sorted.subarray(clip, sorted.length - clip);
   const mean = s.reduce((a, b) => a + b, 0) / s.length;
   const stdev = s.length > 1 ? Math.sqrt(s.reduce((a, b) => a + (b - mean) ** 2, 0) / (s.length - 1)) : 0;

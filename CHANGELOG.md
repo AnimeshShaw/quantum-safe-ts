@@ -5,7 +5,7 @@ as a new, explicitly identified algorithm suite.
 
 ## [Unreleased]
 
-## [1.0.1] - 2026-11-16
+## [1.0.1] - 2026-12-05
 
 Patch release: **`quantum-safe-ts` 1.0.1**, **`quantum-safe-mcp` 0.1.4** and its alias **`pqc-mcp` 0.1.4**. `quantum-safe-audit` and `pqc-audit` stay at 0.1.3 (no change to what they ship). No wire format changes.
 
@@ -15,10 +15,13 @@ Patch release: **`quantum-safe-ts` 1.0.1**, **`quantum-safe-mcp` 0.1.4** and its
 
 ### Security
 
+- **`curve25519-dalek` 5.1.0** (was 5.0.0; also in the fuzz crate). RUSTSEC-2026-0620 is an arithmetic error in its AVX-512 backend. That backend is never compiled into the published WebAssembly, so published packages were not affected.
+- **`cross-spawn` 7.1.2 in the locked tree of `quantum-safe-mcp`** (a dependency of the MCP SDK): command and argument injection on Windows in 7.0.x.
 - **`crypto-bigint` 0.7.11 (Rust, also in the fuzz crate).** The locked 0.7.5 is yanked and carries RUSTSEC-2026-0387: some operations meant to be constant-time could branch on secret integers depending on the compiler and CPU (fixed in 0.7.6). It is a dependency of the P-256 and P-384 code through `elliptic-curve` and `ecdsa`; the update is in `Cargo.lock` and `fuzz/Cargo.lock`.
 
 ### Dependencies
 
+- vitest 5.1.2, fast-check 4.11.0, @types/node 26.6.11, tsup 9.0.0 in `quantum-safe-mcp`; sha2 0.11.3, ml-kem 0.3.4 and zeroize 1.9.2 (also in the fuzz crate); the `cargo-deny` and `upload-sarif` action pins. The licence list is regenerated.
 - **Security updates (19 Dependabot alerts closed).** `quantum-safe-mcp` now declares `zod` ^4.6.7 (it was ^3.25.0; zod before 4.6.6 can exhaust memory validating a very large array, GHSA-mrhx-c7xc-m3w5) and is tested with `@modelcontextprotocol/sdk` 1.32.2: the server starts, lists its five tools and rejects invalid arguments as before. Locked transitive versions: hono 4.13.18, @hono/node-server 2.1.8, body-parser 2.4.0, ip-address 10.7.5 and fast-uri 3.1.9 (in `quantum-safe-mcp` and `quantum-safe-audit`).
 - Documentation site tooling: vite 6.4.6 and minimatch 11.0.8 (an override for the copy typedoc uses; closes the two remaining Dependabot alerts, both in the site build and not in any published package). The API pages and the site build as before.
 - Tooling and Rust: vitest 5.1.0, @types/node 26.6.6, typedoc-plugin-markdown 4.14.1, the actions group (3 updates); ml-kem 0.3.3, ml-dsa 0.1.2 and js-sys 0.3.107 (also in the fuzz crate). The licence list is regenerated.
@@ -27,6 +30,7 @@ Patch release: **`quantum-safe-ts` 1.0.1**, **`quantum-safe-mcp` 0.1.4** and its
 
 ### Fixed
 
+- Benchmarks: the trim removes at most 1% from each tail; a small sample set (the 30-iteration asynchronous rows) is no longer cut by one sample at each end.
 - CI: the framework fixtures job runs on `ubuntu-24.04` because Playwright cannot install a browser on `ubuntu-latest` (26.04) yet.
 - The size budgets are 1,540,000 bytes raw and 485,000 gzip for the WebAssembly (was 1,520,000 and 480,000) and 2,330,000 raw for the browser bundle (was 2,300,000) after the dependency updates; the WebAssembly is now 1,532,209 bytes.
 - `LmsSigner`: a failed directory sync now stops the signing step on every platform except Windows, so an index is never used before it is durable.
