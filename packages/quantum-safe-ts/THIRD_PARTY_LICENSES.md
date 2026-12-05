@@ -73,7 +73,7 @@ the CycloneDX SBOM in the repository (crates reachable from the WebAssembly bind
 | password-hash | 0.6.1 | MIT OR Apache-2.0 | https://github.com/RustCrypto/traits |
 | pem-rfc7468 | 1.0.0 | Apache-2.0 OR MIT | https://github.com/RustCrypto/formats |
 | phc | 0.6.1 | Apache-2.0 OR MIT | https://github.com/RustCrypto/formats |
-| pin-project-lite | 0.2.17 | Apache-2.0 OR MIT | https://github.com/taiki-e/pin-project-lite |
+| pin-project-lite | 0.2.19 | Apache-2.0 OR MIT | https://github.com/taiki-e/pin-project-lite |
 | pkcs8 | 0.11.0 | Apache-2.0 OR MIT | https://github.com/RustCrypto/formats |
 | polyval | 0.7.3 | Apache-2.0 OR MIT | https://github.com/RustCrypto/universal-hashes |
 | primefield | 0.14.0 | Apache-2.0 OR MIT | https://github.com/RustCrypto/elliptic-curves |
@@ -2704,7 +2704,7 @@ DEALINGS IN THE SOFTWARE.
 
 ### LICENSE-MIT
 
-Shipped by: group 0.14.0, itoa 1.0.18, once_cell 1.21.4, pin-project-lite 0.2.17, proc-macro2 1.0.107, quote 1.0.47, serde_core 1.0.229, serde_derive 1.0.229, serde_json 1.0.154, serde 1.0.229, syn 2.0.119, syn 3.0.6, thiserror-impl 2.0.21, thiserror 2.0.21, unicode-ident 1.0.26, zmij 1.0.23
+Shipped by: group 0.14.0, itoa 1.0.18, once_cell 1.21.4, pin-project-lite 0.2.19, proc-macro2 1.0.107, quote 1.0.47, serde_core 1.0.229, serde_derive 1.0.229, serde_json 1.0.154, serde 1.0.229, syn 2.0.119, syn 3.0.6, thiserror-impl 2.0.21, thiserror 2.0.21, unicode-ident 1.0.26, zmij 1.0.23
 
 ```text
 Permission is hereby granted, free of charge, to any
@@ -3702,7 +3702,7 @@ DEALINGS IN THE SOFTWARE.
 
 ### LICENSE-APACHE
 
-Shipped by: pin-project-lite 0.2.17
+Shipped by: pin-project-lite 0.2.19
 
 ```text
 
