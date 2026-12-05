@@ -5,6 +5,11 @@ as a new, explicitly identified algorithm suite.
 
 ## [Unreleased]
 
+### Dependencies
+
+- The actions group: `setup-node` 7.2.0 (also in the GitHub Action, `action.yml`) and new `cargo-deny` and `upload-sarif` pins.
+- Documentation site tooling: minimatch 11.0.10.
+
 ## [1.0.1] - 2026-12-05
 
 Patch release: **`quantum-safe-ts` 1.0.1**, **`quantum-safe-mcp` 0.1.4** and its alias **`pqc-mcp` 0.1.4**. `quantum-safe-audit` and `pqc-audit` stay at 0.1.3 (no change to what they ship). No wire format changes.
@@ -32,7 +37,7 @@ Patch release: **`quantum-safe-ts` 1.0.1**, **`quantum-safe-mcp` 0.1.4** and its
 
 - Benchmarks: the trim removes at most 1% from each tail; a small sample set (the 30-iteration asynchronous rows) is no longer cut by one sample at each end.
 - CI: the framework fixtures job runs on `ubuntu-24.04` because Playwright cannot install a browser on `ubuntu-latest` (26.04) yet.
-- The size budgets are 1,540,000 bytes raw and 485,000 gzip for the WebAssembly (was 1,520,000 and 480,000) and 2,330,000 raw for the browser bundle (was 2,300,000) after the dependency updates; the WebAssembly is now 1,532,209 bytes.
+- The size budgets are 1,540,000 bytes raw and 485,000 gzip for the WebAssembly (was 1,520,000 and 480,000) and 2,330,000 raw for the browser bundle (was 2,300,000) after the dependency updates; the WebAssembly is now 1,536,784 bytes.
 - `LmsSigner`: a failed directory sync now stops the signing step on every platform except Windows, so an index is never used before it is durable.
 - `rewrapDirectory`: the "destination inside the source" and "destination is the source" checks ignore letter case on Windows.
 - CI: the parity job installs quantum-safe-py 1.0.0 (it was 0.3.0), and a missing format in the installed quantum-safe-py fails the run instead of being skipped.
